@@ -1,0 +1,8 @@
+[peakrdl]
+python_search_paths = ["./peakrdl"]
+plugins.exporters.regblock-ecc = "peakrdl_ecc:Exporter"
+
+[regblock-ecc]
+default_reset = "arst_n"
+err_if_bad_addr = true
+err_if_bad_rw = true

@@ -7,10 +7,11 @@ name = "peakrdl"
 dynamic = ["version"]
 requires-python = ">=3.7"
 dependencies = [
-    "peakrdl-cli",
+    "jinja2 >= 3.0",
+    "peakrdl-cli == 1.5.0",
     "peakrdl-html ~= 2.10",
     "peakrdl-ipxact ~= 3.4",
-    "peakrdl-regblock ~= 1.0",
+    "peakrdl-regblock == 1.2.0",
     "peakrdl-systemrdl ~= 1.0",
     "peakrdl-uvm ~= 2.3",
     "peakrdl-cheader ~= 1.0",
@@ -46,3 +47,13 @@ Documentation = "https://peakrdl.readthedocs.io/"
 
 [tool.setuptools.dynamic]
 version = {attr = "peakrdl_toolchain.__version__"}
+
+[tool.setuptools]
+py-modules = ["peakrdl_toolchain"]
+packages = ["peakrdl_ecc"]
+
+[tool.setuptools.package-data]
+peakrdl_ecc = ["*.sv"]
+
+[project.entry-points."peakrdl.exporters"]
+regblock-ecc = "peakrdl_ecc:Exporter"
